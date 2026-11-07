@@ -16,17 +16,7 @@ const Projects: React.FC = () => {
   const [expandedProjectId, setExpandedProjectId] = useState<number | null>(null);
 
   useGSAP(() => {
-    gsap.from(".projects-badge", {
-      scrollTrigger: {
-        trigger: ".projects-header",
-        start: "top 80%",
-      },
-      y: 10,
-      opacity: 0,
-      duration: 0.5,
-      ease: "power2.out",
-      clearProps: "all"
-    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.from(".projects-title", {
       scrollTrigger: {
@@ -83,23 +73,14 @@ const Projects: React.FC = () => {
     { key: 'backend' as const, label: t.projects.filterBackend }
   ];
 
-  const projectDomains: Record<number, string> = {
-    1: 'fittrack-fitness.app',
-    2: 'energy-prediction.ai',
-    3: 'taskflow-collab.io',
-    4: 'stockflow-core.internal'
-  };
+
 
   return (
     <section id="projects" ref={containerRef} className="py-24 relative overflow-hidden bg-white dark:bg-[#080B11] border-t border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Cabecera */}
         <div className="projects-header text-center mb-12">
-          <div className="projects-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full card-surface text-cyan-600 dark:text-cyan-400 text-xs font-mono font-medium mb-4">
-            <Sparkles size={12} className="text-cyan-500" />
-            <span>{t.projects.badge}</span>
-          </div>
           <h2 className="projects-title text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-slate-900 dark:text-white mb-4 tracking-tight">
             {t.projects.title}
           </h2>
@@ -110,7 +91,7 @@ const Projects: React.FC = () => {
 
         {/* Filtros por Categoría */}
         <div className="flex justify-center gap-2 mb-14 flex-wrap">
-          <div className="p-1 rounded-full card-surface inline-flex gap-1">
+          <div className="p-1 rounded-2xl card-surface inline-flex flex-wrap justify-center gap-1 max-w-full">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.key;
               return (
@@ -146,7 +127,7 @@ const Projects: React.FC = () => {
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => {
               const isExpanded = expandedProjectId === project.id;
-              const domain = projectDomains[project.id] || 'project.local';
+              const domain = project.demoLink ? new URL(project.demoLink).hostname : project.link ? new URL(project.link).pathname.slice(1) : project.title;
 
               return (
                 <motion.div
@@ -160,7 +141,7 @@ const Projects: React.FC = () => {
                   className="h-full"
                 >
                   <div className="card-surface glow-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full group">
-                    
+
                     {/* Marco de Aplicación / Ventana */}
                     <div className="p-3 sm:p-4 pb-0">
                       <div className="rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-900/90">
@@ -201,7 +182,7 @@ const Projects: React.FC = () => {
 
                     {/* Cuerpo del Proyecto */}
                     <div className="p-5 sm:p-6 flex flex-col flex-grow">
-                      
+
                       <div className="flex items-start justify-between gap-4 mb-2">
                         <h3 className="text-lg sm:text-xl font-bold font-heading text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                           {project.title}
@@ -228,6 +209,7 @@ const Projects: React.FC = () => {
                       {project.architecture && (
                         <div className="mb-5">
                           <button
+                            aria-expanded={isExpanded}
                             onClick={() => toggleExpand(project.id)}
                             className="w-full flex items-center justify-between py-2 px-3 rounded-lg bg-slate-50 dark:bg-slate-900/40 hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/70 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-400 transition-colors cursor-pointer"
                           >

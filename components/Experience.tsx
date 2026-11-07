@@ -37,17 +37,7 @@ const Experience: React.FC = () => {
   }, [selectedCert]);
 
   useGSAP(() => {
-    gsap.from(".exp-badge", {
-      scrollTrigger: {
-        trigger: ".experience-header",
-        start: "top 80%",
-      },
-      y: 10,
-      opacity: 0,
-      duration: 0.5,
-      ease: "power2.out",
-      clearProps: "all"
-    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.from(".exp-title", {
       scrollTrigger: {
@@ -109,13 +99,9 @@ const Experience: React.FC = () => {
   return (
     <section id="experience" ref={containerRef} className="py-24 relative overflow-hidden bg-slate-50/50 dark:bg-[#090C13] border-t border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Cabecera */}
         <div className="experience-header text-center mb-16">
-          <div className="exp-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full card-surface text-cyan-600 dark:text-cyan-400 text-xs font-mono font-medium mb-4">
-            <Sparkles size={12} className="text-cyan-500" />
-            <span>{t.experience.badge || 'Trayectoria Profesional'}</span>
-          </div>
           <h2 className="exp-title text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-slate-900 dark:text-white mb-4 tracking-tight">
             {t.experience.title}
           </h2>
@@ -125,7 +111,7 @@ const Experience: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
-          
+
           {/* Columna 1: Experiencia Profesional */}
           <div className="exp-timeline-list">
             <div className="flex items-center gap-3 mb-8">

@@ -8,6 +8,7 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { MotionConfig } from 'motion/react';
 import { Analytics } from "@vercel/analytics/react";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -138,7 +139,8 @@ const PortfolioContent = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black transition-colors duration-300 font-sans selection:bg-cyan-500 selection:text-white">
-      
+
+      <a className="skip-link" href="#main-content">{t.nav.home === 'Inicio' ? 'Saltar al contenido' : 'Skip to content'}</a>
       {/* Barra de Navegación Flotante */}
       <Navbar
         darkMode={darkMode}
@@ -160,7 +162,7 @@ const PortfolioContent = () => {
       </Suspense>
 
       {/* Contenido Principal */}
-      <main>
+      <main id="main-content">
         <Hero />
         <Skills />
         <Experience />
@@ -172,7 +174,7 @@ const PortfolioContent = () => {
       <footer className="bg-slate-50 dark:bg-black border-t border-slate-200 dark:border-slate-800/90 py-24 sm:py-28 relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-center">
-            
+
             {/* Logo e Info (5 cols) */}
             <div className="md:col-span-4 text-center md:text-left">
               <div className="flex items-center justify-center md:justify-start gap-2">
@@ -218,26 +220,26 @@ const PortfolioContent = () => {
                 <span>⌘K</span>
               </button>
 
-              <a 
-                href="https://github.com/JesusCaRu" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://github.com/JesusCaRu"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-cyan-500 hover:border-cyan-500/40 transition-all hover:-translate-y-0.5 shadow-2xs cursor-pointer"
                 title="GitHub"
               >
                 <Github size={19} />
               </a>
-              <a 
-                href="https://www.linkedin.com/in/jesús-canicio-ruiz-184374262" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://www.linkedin.com/in/jesús-canicio-ruiz-184374262"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-indigo-400 hover:border-indigo-500/40 transition-all hover:-translate-y-0.5 shadow-2xs cursor-pointer"
                 title="LinkedIn"
               >
                 <Linkedin size={19} />
               </a>
-              <a 
-                href="mailto:jesuscanicio33@gmail.com" 
+              <a
+                href="mailto:jesuscanicio33@gmail.com"
                 className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-cyan-500 hover:border-cyan-500/40 transition-all hover:-translate-y-0.5 shadow-2xs cursor-pointer"
                 title="Email"
               >
@@ -261,7 +263,7 @@ const PortfolioContent = () => {
 
       {/* Toast Notification Flotante */}
       {toastMessage && (
-        <div className="fixed bottom-6 left-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-2xl border border-slate-700/50 dark:border-slate-200 text-xs font-mono font-bold animate-in fade-in slide-in-from-bottom-3">
+        <div role="status" aria-live="polite" className="fixed bottom-6 left-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-2xl border border-slate-700/50 dark:border-slate-200 text-xs font-mono font-bold animate-in fade-in slide-in-from-bottom-3">
           <Check size={15} className="text-emerald-400" />
           <span>{toastMessage}</span>
         </div>
@@ -309,10 +311,12 @@ const PortfolioContent = () => {
 
 function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <LanguageProvider>
       <PortfolioContent />
       <Analytics />
     </LanguageProvider>
+    </MotionConfig>
   );
 }
 

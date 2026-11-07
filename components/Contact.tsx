@@ -78,17 +78,7 @@ const Contact: React.FC = () => {
   };
 
   useGSAP(() => {
-    gsap.from(".contact-badge", {
-      scrollTrigger: {
-        trigger: ".contact-header",
-        start: "top 80%",
-      },
-      y: 10,
-      opacity: 0,
-      duration: 0.5,
-      ease: "power2.out",
-      clearProps: "all"
-    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.from(".contact-title", {
       scrollTrigger: {
@@ -119,13 +109,9 @@ const Contact: React.FC = () => {
   return (
     <section id="contact" ref={containerRef} className="py-24 relative overflow-hidden bg-white dark:bg-[#080B11] border-t border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Cabecera */}
         <div className="contact-header text-center mb-16">
-          <div className="contact-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full card-surface text-cyan-600 dark:text-cyan-400 text-xs font-mono font-medium mb-4">
-            <Sparkles size={12} className="text-cyan-500" />
-            <span>{t.contact.badge || 'Contacto Directo'}</span>
-          </div>
           <h2 className="contact-title text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-slate-900 dark:text-white mb-4 tracking-tight">
             {t.contact.title}
           </h2>
@@ -135,12 +121,12 @@ const Contact: React.FC = () => {
         </div>
 
         {/* Tarjeta de Contacto Principal */}
-        <div 
+        <div
           onMouseMove={handleMouseMove}
           className="contact-wrapper card-surface glow-card max-w-5xl mx-auto rounded-3xl shadow-xl overflow-hidden"
         >
           <div className="grid md:grid-cols-12">
-            
+
             {/* Columna Izquierda: Información de Contacto */}
             <div className="md:col-span-5 bg-slate-900 dark:bg-[#0C101B] p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden border-b md:border-b-0 md:border-r border-slate-800">
               <div className="relative z-10">
@@ -198,18 +184,8 @@ const Contact: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Bonificación Garantía Juvenil */}
-                  {t.contact.youthGuaranteeTitle && (
-                    <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-slate-200">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-amber-400 mb-1">
-                        <Sparkles size={13} className="text-amber-400" />
-                        <span>{t.contact.youthGuaranteeTitle}</span>
-                      </div>
-                      <p className="text-[11px] text-slate-300 leading-relaxed font-sans">
-                        {t.contact.youthGuaranteeDesc}
-                      </p>
-                    </div>
-                  )}
+                  {/* Contact and location information */}
+
                 </div>
               </div>
 

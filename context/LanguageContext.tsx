@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, ReactNode } from 'react';
 import { Language } from '../types';
 import { CONTENT } from '../constants';
 
@@ -28,6 +28,10 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     }
     return 'en';
   });
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);

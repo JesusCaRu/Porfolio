@@ -120,6 +120,7 @@ const Hero: React.FC = () => {
   };
 
   useGSAP(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
     tl.from(".hero-status-capsule", {
@@ -167,10 +168,10 @@ const Hero: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          
+
           {/* Columna Izquierda: Información Principal */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            
+
             {/* Badges superiores modulares: Estado, Ubicación y Garantía Juvenil */}
             <div className="hero-status-capsule flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8 text-xs font-mono">
               {/* Badge de disponibilidad activa */}
@@ -192,15 +193,7 @@ const Hero: React.FC = () => {
               </div>
 
               {/* Garantía Juvenil / Youth Guarantee (dinámico y traducido) */}
-              {t.hero.youthGuaranteeBadge && (
-                <div
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full card-surface text-amber-700 dark:text-amber-300 shadow-2xs"
-                  title={t.hero.youthGuaranteeDesc}
-                >
-                  <ShieldCheck size={13} className="text-amber-500 shrink-0" />
-                  <span>{t.hero.youthGuaranteeBadge}</span>
-                </div>
-              )}
+
             </div>
 
             {/* Nombre y Titular Principal */}
@@ -360,7 +353,7 @@ const Hero: React.FC = () => {
               <div className="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-mono">
                 <span className="flex items-center gap-1.5">
                   <Sparkles size={13} className="text-amber-500" />
-                  {language === 'es' ? 'Contratación inmediata' : 'Immediate Availability'}
+                  {language === 'es' ? 'Hablemos de tu proyecto' : 'Let’s discuss your project'}
                 </span>
                 <a
                   href="#contact"

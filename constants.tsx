@@ -66,7 +66,7 @@ export const SKILLS_DATA: Skill[] = [
       <img src="./images/python.svg" alt="Python" className="w-10 h-10" />
     ),
     category: 'backend',
-    usageHint: 'Machine Learning (LightGBM, XGBoost, Scikit-Learn), Scripts',
+    usageHint: 'Aplicaciones internas, automatización, scripts y Machine Learning',
     featured: true
   },
   {
@@ -136,11 +136,11 @@ export const CONTENT = {
       contact: 'Contacto',
       commandK: 'Comandos',
       quickSearch: 'Buscar...',
-      available: 'Disponible',
+      available: 'Desarrollador web',
       toggleTheme: ['Cambiar a Modo Claro', 'Cambiar a Modo Oscuro'],
     },
     hero: {
-      badge: 'Disponible para trabajar',
+      badge: 'React · Laravel · PHP',
       youthGuaranteeBadge: 'Garantía Juvenil',
       youthGuaranteeDesc: 'Beneficiario de la Garantía Juvenil: mi contratación puede dar acceso a bonificaciones en la cuota de la Seguridad Social para la empresa.',
       greeting: 'Hola, soy',
@@ -148,7 +148,7 @@ export const CONTENT = {
       roleSuffix: '',
       location: 'Pinoso (Alicante), España',
       timezoneLabel: 'Hora local (CET)',
-      description: 'Desarrollo aplicaciones web completas, modernas y escalables con Laravel, React y Python. Especializado en lógica de backend robusta, interfaces interactivas y pipelines de Machine Learning.',
+      description: 'Desarrollo aplicaciones web completas, modernas y escalables con Laravel, React y Python. En Ángulo Tres combino diseño web, WordPress y comercio electrónico con plugins PHP, herramientas internas y automatización con n8n.',
       btnProjects: 'Ver Proyectos',
       btnCv: 'Descargar CV',
       btnContact: 'Contactar',
@@ -202,20 +202,46 @@ export const CONTENT = {
       ],
       list: [
         {
+  "id": 4,
+  "title": "Desarrollador web / Diseñador web",
+  "company": "Ángulo Tres",
+  "period": "Septiembre 2026 – Actualidad",
+  "location": "Petrer, Alicante",
+  "roleType": "Desarrollo y diseño web",
+  "isCurrent": true,
+  "description": "Desarrollo web, comercio electrónico y herramientas internas en una empresa pequeña, desde la interfaz y las integraciones hasta el despliegue y el mantenimiento.",
+  "bullets": [
+    "Diseño y desarrollo de sitios WordPress con Bricks y soluciones de comercio electrónico, integrando Stripe y otras pasarelas de pago.",
+    "Desarrollo de plugins a medida en PHP y de aplicaciones y paneles internos con React y Python.",
+    "Automatización de tareas y procesos con n8n, incluidas acciones relacionadas con redes sociales y el trabajo diario.",
+    "Gestión de hosting y dominios y optimización de los servidores web y del servidor local de la empresa."
+  ],
+  "tags": [
+    "WordPress",
+    "Bricks",
+    "PHP",
+    "React",
+    "Python",
+    "n8n",
+    "Stripe",
+    "Hosting"
+  ]
+},
+        {
           id: 1,
           title: "Desarrollador Web Freelance",
           company: "Profesional Independiente",
-          period: "Septiembre 2025 – Actualidad",
+          period: "Proyectos desde septiembre 2025",
           location: "Pinoso, España",
           roleType: "Freelance",
-          isCurrent: true,
+          isCurrent: false,
           description: "Desarrollo integral de soluciones web para clientes y administración pública, cubriendo desde la toma de requerimientos y arquitectura hasta el despliegue y mantenimiento.",
           bullets: [
             "Mantenimiento y renovación de la página de autoliquidaciones del Ayuntamiento de Pinoso, actualizando funcionalidades y corrigiendo incidencias para garantizar su correcto funcionamiento.",
-            "Desarrollo en curso, para una empresa cliente, de una plataforma de reseñas y menús digitales para restaurantes basada en tarjetas NFC, con redirección multiplataforma, panel de administración y suscripción recurrente.",
+            "Desarrollo, para una empresa cliente, de una plataforma de reseñas y menús digitales para restaurantes basada en tarjetas NFC, con redirección multiplataforma, panel de administración y suscripción recurrente.",
             "Gestión de forma autónoma de la relación con clientes, los plazos de entrega y el ciclo completo de desarrollo, desde el análisis de requisitos hasta el despliegue."
           ],
-          tags: ["Freelance", "React", "PHP", "NFC & IoT", "SaaS", "Stripe", "WordPress", "Autoliquidaciones"]
+          tags: ["Freelance", "React", "PHP", "NFC", "SaaS", "Stripe", "WordPress", "Autoliquidaciones"]
         },
         {
           id: 2,
@@ -302,8 +328,7 @@ export const CONTENT = {
           description: "Sistema integral diseñado para la optimización de inventarios en entornos de robótica industrial. Incluye control de stock en tiempo real, gestión de componentes y API REST robusta.",
           tech: ["React", "Laravel", "MySQL", "Tailwind CSS", "REST API"],
           image: "/images/StockFlow.webp",
-          link: "https://github.com/JesusCaRu/ProyectoFinal",
-          demoLink: "https://github.com/JesusCaRu/ProyectoFinal",
+          link: "https://github.com/JesusCaRu/StockFlow_Gestor_de_inventario",
           category: "fullstack",
           metrics: "Stock en Tiempo Real",
           highlights: [
@@ -325,7 +350,6 @@ export const CONTENT = {
           tech: ["Python", "LightGBM", "XGBoost", "CatBoost", "Scikit-Learn", "AutoGluon"],
           image: "/images/building_energy_ml.png",
           link: "https://github.com/JesusCaRu/building-energy-efficiency-ml",
-          demoLink: "https://github.com/JesusCaRu/building-energy-efficiency-ml",
           category: "ml",
           metrics: "Stacking Ensemble Multimodelo",
           highlights: [
@@ -369,7 +393,6 @@ export const CONTENT = {
           tech: ["Java 21", "Spring Boot 3", "PostgreSQL", "RabbitMQ", "Docker", "JWT", "Swagger"],
           image: "/images/resource_booking_api.png",
           link: "https://github.com/JesusCaRu/resource-booking-concurrency-api",
-          demoLink: "https://github.com/JesusCaRu/resource-booking-concurrency-api",
           category: "backend",
           metrics: "Control de Concurrencia Optimista",
           highlights: [
@@ -394,7 +417,7 @@ export const CONTENT = {
       phone: 'Teléfono Directo',
       location: 'Ubicación',
       locationVal: 'Pinoso (Alicante), España (Presencial / Remoto / Híbrido)',
-      availability: 'Disponible para incorporación inmediata',
+      availability: 'Abierto a oportunidades de desarrollo web',
       youthGuaranteeTitle: 'Incentivo de Contratación (Garantía Juvenil)',
       youthGuaranteeDesc: 'Beneficiario del Sistema Nacional de Garantía Juvenil: mi contratación puede dar acceso a bonificaciones directas en las cuotas de la Seguridad Social para la empresa.',
       copyEmail: 'Copiar Email',
@@ -446,11 +469,11 @@ export const CONTENT = {
       contact: 'Contact',
       commandK: 'Commands',
       quickSearch: 'Search...',
-      available: 'Available',
+      available: 'Web developer',
       toggleTheme: ['Switch to Light Mode', 'Switch to Dark Mode'],
     },
     hero: {
-      badge: 'Available for hire',
+      badge: 'React · Laravel · PHP',
       youthGuaranteeBadge: 'Youth Guarantee',
       youthGuaranteeDesc: 'Beneficiary of the National Youth Guarantee System: hiring gives employers direct access to substantial Social Security tax relief and bonuses.',
       greeting: "Hi, I'm",
@@ -458,7 +481,7 @@ export const CONTENT = {
       roleSuffix: '',
       location: 'Pinoso (Alicante), Spain',
       timezoneLabel: 'Local Time (CET)',
-      description: 'I build complete, modern, and scalable web applications with Laravel, React, and Python. Specialized in robust backend logic, interactive user interfaces, and Machine Learning pipelines.',
+      description: 'I build complete, modern, and scalable web applications with Laravel, React, and Python. At Ángulo Tres I combine web design, WordPress and e-commerce with PHP plugins, internal tools and n8n automation.',
       btnProjects: 'Explore Projects',
       btnCv: 'Download CV',
       btnContact: "Let's Talk",
@@ -512,20 +535,46 @@ export const CONTENT = {
       ],
       list: [
         {
+  "id": 4,
+  "title": "Web Developer / Web Designer",
+  "company": "Ángulo Tres",
+  "period": "September 2026 – Present",
+  "location": "Petrer, Alicante",
+  "roleType": "Web development and design",
+  "isCurrent": true,
+  "description": "Web development, e-commerce and internal tools at a small company, covering interfaces, integrations, deployment and maintenance.",
+  "bullets": [
+    "Design and development of WordPress websites with Bricks and e-commerce solutions, integrating Stripe and other payment gateways.",
+    "Development of custom PHP plugins and internal applications and dashboards with React and Python.",
+    "Task and workflow automation with n8n, including social media workflows and day-to-day operations.",
+    "Management of hosting and domains, and optimisation of web servers and the company’s local server."
+  ],
+  "tags": [
+    "WordPress",
+    "Bricks",
+    "PHP",
+    "React",
+    "Python",
+    "n8n",
+    "Stripe",
+    "Hosting"
+  ]
+},
+        {
           id: 1,
           title: "Freelance Web Developer",
           company: "Independent Professional",
-          period: "September 2025 – Present",
+          period: "Projects since September 2025",
           location: "Pinoso, Spain",
           roleType: "Freelance",
-          isCurrent: true,
+          isCurrent: false,
           description: "End-to-end web engineering for direct clients and municipal administration, overseeing requirements analysis, architecture, deployment, and ongoing operation.",
           bullets: [
             "Maintained and renewed the self-assessment tax platform for Pinoso City Hall, updating features and resolving incidents to guarantee reliable operation.",
-            "In active development of a restaurant reviews and digital menus platform based on smart NFC cards, with multi-platform redirection, admin portal, and recurring subscriptions.",
+            "Development of a restaurant reviews and digital menus platform based on smart NFC cards, with multi-platform redirection, admin portal, and recurring subscriptions.",
             "Autonomously managed customer relationships, delivery timelines, and the full development lifecycle from specification to production deployment."
           ],
-          tags: ["Freelance", "React", "PHP", "NFC & IoT", "SaaS", "Stripe", "WordPress", "Tax Platform"]
+          tags: ["Freelance", "React", "PHP", "NFC", "SaaS", "Stripe", "WordPress", "Tax Platform"]
         },
         {
           id: 2,
@@ -612,8 +661,7 @@ export const CONTENT = {
           description: "Comprehensive system engineered to optimize warehouse inventory in robotics manufacturing. Features real-time stock tracking, component management, and a robust REST API.",
           tech: ["React", "Laravel", "MySQL", "Tailwind CSS", "REST API"],
           image: "/images/StockFlow.webp",
-          link: "https://github.com/JesusCaRu/ProyectoFinal",
-          demoLink: "https://github.com/JesusCaRu/ProyectoFinal",
+          link: "https://github.com/JesusCaRu/StockFlow_Gestor_de_inventario",
           category: "fullstack",
           metrics: "Real-Time Stock Engine",
           highlights: [
@@ -635,7 +683,6 @@ export const CONTENT = {
           tech: ["Python", "LightGBM", "XGBoost", "CatBoost", "Scikit-Learn", "AutoGluon"],
           image: "/images/building_energy_ml.png",
           link: "https://github.com/JesusCaRu/building-energy-efficiency-ml",
-          demoLink: "https://github.com/JesusCaRu/building-energy-efficiency-ml",
           category: "ml",
           metrics: "Multi-Model Stacking Ensemble",
           highlights: [
@@ -679,7 +726,6 @@ export const CONTENT = {
           tech: ["Java 21", "Spring Boot 3", "PostgreSQL", "RabbitMQ", "Docker", "JWT", "Swagger"],
           image: "/images/resource_booking_api.png",
           link: "https://github.com/JesusCaRu/resource-booking-concurrency-api",
-          demoLink: "https://github.com/JesusCaRu/resource-booking-concurrency-api",
           category: "backend",
           metrics: "Optimistic Concurrency Control",
           highlights: [
@@ -704,7 +750,7 @@ export const CONTENT = {
       phone: 'Direct Phone',
       location: 'Location',
       locationVal: 'Pinoso (Alicante), Spain (On-site / Remote / Hybrid · Full Availability)',
-      availability: 'Available for immediate joining',
+      availability: 'Open to web development opportunities',
       youthGuaranteeTitle: 'Hiring Incentive (Youth Guarantee)',
       youthGuaranteeDesc: 'Beneficiary of the National Youth Guarantee System: hiring gives employers direct access to substantial Social Security tax relief and bonuses.',
       copyEmail: 'Copy Email',

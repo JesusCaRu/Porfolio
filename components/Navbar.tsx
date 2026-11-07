@@ -109,7 +109,7 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode, onOpenCommand
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="nav-container glass-dock rounded-2xl md:rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between transition-all duration-300">
-          
+
           {/* Logo limpio con indicador en vivo reactivo */}
           <div
             className="nav-item flex items-center gap-2.5 cursor-pointer group select-none"
@@ -178,7 +178,9 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode, onOpenCommand
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="lg:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none cursor-pointer"
-              aria-label="Menú"
+              aria-label={language === 'es' ? 'Menú de navegación' : 'Navigation menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
             >
               {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -188,6 +190,7 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode, onOpenCommand
 
       {/* Menú Móvil Desplegable */}
       <div
+        id="mobile-navigation"
         ref={mobileMenuRef}
         style={{ height: 0, opacity: 0, display: 'none', overflow: 'hidden' }}
         className="lg:hidden max-w-7xl mx-auto px-4 mt-2"

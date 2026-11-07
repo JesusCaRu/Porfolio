@@ -15,17 +15,7 @@ const Skills: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<'all' | 'frontend' | 'backend' | 'tools'>('all');
 
   useGSAP(() => {
-    gsap.from(".skills-badge", {
-      scrollTrigger: {
-        trigger: ".skills-header",
-        start: "top 80%",
-      },
-      y: 10,
-      opacity: 0,
-      duration: 0.5,
-      ease: "power2.out",
-      clearProps: "all"
-    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.from(".skills-title", {
       scrollTrigger: {
@@ -68,13 +58,9 @@ const Skills: React.FC = () => {
   return (
     <section id="skills" ref={containerRef} className="py-24 relative overflow-hidden bg-slate-50/50 dark:bg-[#090C13] border-t border-slate-200/80 dark:border-slate-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Cabecera de la sección */}
         <div className="skills-header text-center mb-12">
-          <div className="skills-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full card-surface text-cyan-600 dark:text-cyan-400 text-xs font-mono font-medium mb-4">
-            <Sparkles size={12} className="text-cyan-500" />
-            <span>{t.skills.badge}</span>
-          </div>
           <h2 className="skills-title text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-slate-900 dark:text-white mb-4 tracking-tight">
             {t.skills.title}
           </h2>
@@ -85,12 +71,13 @@ const Skills: React.FC = () => {
 
         {/* Selector de Filtros estilo Segmented Control */}
         <div className="flex justify-center gap-2 mb-12 flex-wrap">
-          <div className="p-1 rounded-full card-surface inline-flex gap-1">
+          <div className="p-1 rounded-2xl card-surface inline-flex flex-wrap justify-center gap-1 max-w-full">
             {filters.map((filter) => {
               const isActive = activeFilter === filter.key;
               return (
                 <button
                   key={filter.key}
+                  aria-pressed={activeFilter === filter.key}
                   onClick={() => setActiveFilter(filter.key)}
                   className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium transition-all relative cursor-pointer ${
                     isActive
