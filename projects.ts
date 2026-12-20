@@ -10,6 +10,7 @@ export function projects(language: Language) {
       title: 'StockFlow',
       category: 'fullstack',
       image: '/images/StockFlow.webp',
+      imageAlt: es ? 'Panel de existencias y últimas ventas' : 'Inventory and recent sales dashboard',
       link: github + '/StockFlow_Gestor_de_inventario',
       tech: ['React', 'Laravel', 'MySQL', 'Tailwind CSS', 'Docker'],
       description: es
@@ -49,6 +50,7 @@ export function projects(language: Language) {
       title: 'Resource Booking API',
       category: 'backend',
       image: '/images/resource_booking_api.webp',
+      imageAlt: es ? 'Registro de peticiones a la API de reservas' : 'Booking API request log',
       link: github + '/resource-booking-concurrency-api',
       tech: ['Java 21', 'Spring Boot', 'PostgreSQL', 'RabbitMQ', 'Docker'],
       description: es
@@ -69,6 +71,7 @@ export function projects(language: Language) {
       title: 'TikTok Wrapped',
       category: 'frontend',
       image: '/images/tiktokwrapper.webp',
+      imageAlt: es ? 'Resumen anual de actividad en TikTok' : 'Annual TikTok activity report',
       link: github + '/Tiktok-Wrapper',
       demoLink: 'https://tiktok-wrapper.vercel.app/',
       tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Web Audio API'],
@@ -90,6 +93,7 @@ export function projects(language: Language) {
       title: 'Building Energy Efficiency',
       category: 'data',
       image: '/images/building_energy_ml.webp',
+      imageAlt: es ? 'Ilustración del consumo energético de edificios' : 'Illustration of building energy use',
       link: github + '/building-energy-efficiency-ml',
       tech: ['Python', 'scikit-learn', 'LightGBM', 'XGBoost', 'CatBoost'],
       description: es

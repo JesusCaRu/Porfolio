@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --ssr prerender.tsx --outDir dist-ssr && node dist-ssr/prerender.js",
     "preview": "vite preview"
   },
   "dependencies": {

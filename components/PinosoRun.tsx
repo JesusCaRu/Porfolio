@@ -22,13 +22,14 @@ export default function PinosoRun() {
   const scene = useRef<ReturnType<typeof createScene> | null>(null);
   const [phase, setPhase] = useState<Phase>('intro');
   const [score, setScore] = useState(0);
-  const [best, setBest] = useState(() => {
+  const [best, setBest] = useState(0);
+  useEffect(() => {
     try {
-      return Number(localStorage.getItem(recordKey)) || 0;
+      setBest(Number(localStorage.getItem(recordKey)) || 0);
     } catch {
-      return 0;
+      // Storage can be disabled in private browsing.
     }
-  });
+  }, []);
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d', { alpha: false });
     if (!ctx) return;

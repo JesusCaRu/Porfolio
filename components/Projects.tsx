@@ -70,7 +70,7 @@ export default function Projects() {
                     loading="lazy"
                     decoding="async"
                     src={p.image}
-                    alt=""
+                    alt={p.imageAlt}
                     className={
                       'w-full aspect-[1.9] object-cover ' + (p.id === 'stockflow' ? 'object-top' : '')
                     }

@@ -3,6 +3,21 @@
 @source "./App.tsx";
 @source "./components";
 @custom-variant dark (&:where(.dark, .dark *));
+
+#skills-list > li[data-filtered="true"] {
+  display: none;
+}
+@media (scripting: none) {
+  .arcade, .filters, .contact-form, button, #skills label, #skills [role="status"] {
+    display: none !important;
+  }
+  #skills-list > li[data-filtered] {
+    display: flex;
+  }
+  #hero .grid, #contact .grid {
+    display: block;
+  }
+}
 @theme {
   --font-sans: 'Plus Jakarta Sans Variable', 'Segoe UI', sans-serif;
 

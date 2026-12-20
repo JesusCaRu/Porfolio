@@ -14,7 +14,7 @@ export default function CommandPalette({
   darkMode: boolean;
   toggleDarkMode: () => void;
 }) {
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language, alternate } = useLanguage();
   const es = language === 'es';
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);
@@ -53,7 +53,7 @@ export default function CommandPalette({
     {
       title: es ? 'Switch to English' : 'Cambiar a español',
       run: () => {
-        setLanguage(es ? 'en' : 'es');
+        location.assign(alternate + location.hash);
         onClose();
       },
     },

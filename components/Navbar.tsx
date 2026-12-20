@@ -14,7 +14,7 @@ export default function Navbar({ darkMode, toggleDarkMode, onOpenCommandPalette 
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language, alternate } = useLanguage();
   const es = language === 'es';
   useEffect(() => {
     if (!open) return;
@@ -71,13 +71,17 @@ export default function Navbar({ darkMode, toggleDarkMode, onOpenCommandPalette 
             <span className="sr-only">{t.nav.commandK}</span>
             <kbd className="hidden xl:inline text-xs ml-2">Ctrl K</kbd>
           </button>
-          <button
+          <a
             className="icon-btn text-sm font-bold"
             aria-label={es ? 'ES, cambiar a inglés' : 'EN, switch to Spanish'}
-            onClick={() => setLanguage(es ? 'en' : 'es')}
+            href={alternate}
+            hrefLang={es ? 'en' : 'es'}
+            onClick={(event) => {
+              event.currentTarget.hash = location.hash;
+            }}
           >
             {language.toUpperCase()}
-          </button>
+          </a>
           <button
             className="icon-btn"
             onClick={toggleDarkMode}

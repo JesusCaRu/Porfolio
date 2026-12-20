@@ -10,10 +10,10 @@ export default function Skills() {
   const label = (id: SkillGroup) =>
     skillGroups[id][language] + (id === 'all' ? ' (' + skills.length + ')' : '');
   const [filter, setFilter] = useState<SkillGroup>('featured');
-  const visible = skills.filter((skill) => {
+  const visible = new Set(skills.filter((skill) => {
     if (filter === 'featured') return skill.featured;
     return filter === 'all' || skill.category === filter;
-  });
+  }));
   return (
     <section id="skills" className="section bg-slate-50 dark:bg-[#090C13]">
       <div className="wrap">
@@ -48,14 +48,16 @@ export default function Skills() {
           </div>
         </div>
         <p role="status" className="sr-only">
-          {visible.length} {language === 'es' ? 'competencias' : 'skills'}
+          {visible.size} {language === 'es' ? 'competencias' : 'skills'}
         </p>
         <ul id="skills-list" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
-          {visible.map(({ icon: Icon, title, ...skill }) => {
+          {skills.map((skill) => {
+            const { icon: Icon, title } = skill;
             const name = typeof title === 'string' ? title : title[language];
             return (
               <li
                 key={name}
+                data-filtered={!visible.has(skill)}
                 className="flex items-start gap-3 py-4 border-t border-slate-200 dark:border-slate-800"
               >
                 <div

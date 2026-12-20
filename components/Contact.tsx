@@ -130,8 +130,9 @@ const Contact = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-7 p-5 sm:p-7 lg:p-10">
+            <div className="contact-form lg:col-span-7 p-5 sm:p-7 lg:p-10">
               <form
+                method="post"
                 onSubmit={handleSubmit}
                 onChange={() => {
                   if (status !== 'loading') setStatus('idle');

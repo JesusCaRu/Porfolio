@@ -10,6 +10,7 @@ import Contact from './components/Contact';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { EMAIL, PORTFOLIO_OWNER, LINKEDIN } from './constants';
 import { github } from './projects';
+import type { Language } from './types';
 
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
@@ -62,7 +63,10 @@ function BackToTop() {
 
 function Portfolio() {
   const { language, t } = useLanguage();
-  const [darkMode, setDarkMode] = useState(() => document.documentElement.classList.contains('dark'));
+  const [darkMode, setDarkMode] = useState(false);
+  useEffect(() => {
+    setDarkMode(document.documentElement.classList.contains('dark'));
+  }, []);
   const [open, setOpen] = useState(false);
   const toggleDarkMode = () => {
     document.documentElement.classList.toggle('dark', !darkMode);
@@ -111,7 +115,7 @@ function Portfolio() {
       </main>
       <footer className="border-t border-slate-200 dark:border-slate-800">
         <div className="wrap flex flex-wrap items-center justify-between gap-5 pt-9 pb-20 text-sm text-slate-600 dark:text-slate-300">
-          <p>
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {PORTFOLIO_OWNER}
           </p>
           <div className="flex items-center gap-5 font-semibold">
@@ -126,11 +130,12 @@ function Portfolio() {
   );
 }
 
-export default function App() {
+export default function App({ language }: { language: Language }) {
   return (
-    <LanguageProvider>
+    <LanguageProvider language={language}>
       <Portfolio />
-      {import.meta.env.PROD && !['localhost', '127.0.0.1'].includes(location.hostname) && <Analytics />}
+      {import.meta.env.PROD && !import.meta.env.SSR &&
+        !['localhost', '127.0.0.1'].includes(location.hostname) && <Analytics />}
     </LanguageProvider>
   );
 }

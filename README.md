@@ -21,7 +21,13 @@ pnpm build
 pnpm preview --host 127.0.0.1
 ```
 
-La compilación comprueba los tipos y genera los archivos estáticos en `dist`. Vite muestra la URL de la vista previa en la terminal.
+La compilación comprueba los tipos y genera los archivos estáticos en `dist`. Vite muestra la URL de la vista previa en la terminal. Para revisar el SEO utiliza la compilación de producción con `pnpm preview`.
+
+## SEO e idiomas
+
+El idioma lo determina la URL. La raíz sirve la versión española y `/en/` la inglesa. El selector conserva el ancla de la sección. Durante `pnpm build`, `prerender.tsx` genera ambas páginas con su contenido, metadatos, enlaces entre idiomas y datos estructurados. También genera `robots.txt` y `sitemap.xml`. Si cambia el dominio público, actualiza `site` en ese archivo.
+
+El favicon vectorial está en `public/favicon.svg`. Las versiones PNG e ICO y el icono para iOS están en `public/`. Las imágenes para compartir en redes se encuentran en `public/images/jesus-canicio-{es,en}.png`.
 
 Antes de publicar, revisa el menú móvil, ambos idiomas y temas, los filtros, el certificado y la descarga del CV. La paleta de comandos se abre con Ctrl + K o ⌘ + K. Se puede recorrer con las flechas y cerrar con Escape.
 
