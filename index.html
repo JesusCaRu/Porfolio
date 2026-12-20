@@ -1,77 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jesús Canicio Ruiz, desarrollador web full stack en Alicante. Aplicaciones SaaS, comercio electrónico, automatización con n8n y despliegues con Docker."
+    />
+    <meta
+      name="keywords"
+      content="Jesús Canicio Ruiz, Full Stack Developer, React 19, TypeScript, Laravel, Python Machine Learning, Java Spring Boot, Desarrollador Web, Alicante, Portafolio"
+    />
+    <meta name="author" content="Jesús Canicio Ruiz" />
+    <meta name="theme-color" content="#08090E" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portafolio de Jesús Canicio Ruiz — Desarrollador Full Stack con React, Laravel, PHP y Python. Experiencia en WordPress, comercio electrónico, plugins y automatización con n8n." />
-  <meta name="keywords" content="Jesús Canicio Ruiz, Full Stack Developer, React 19, TypeScript, Laravel, Python Machine Learning, Java Spring Boot, Desarrollador Web, Alicante, Portafolio" />
-  <meta name="author" content="Jesús Canicio Ruiz" />
-  <meta name="theme-color" content="#08090E" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://porfolio-omega-puce.vercel.app/" />
+    <meta property="og:title" content="Jesús Canicio Ruiz | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Desarrollador full stack en Ángulo Tres. Aplicaciones web, integraciones con Odoo, automatización y despliegues en producción."
+    />
+    <meta property="og:image" content="https://porfolio-omega-puce.vercel.app/images/logo.png" />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://porfolio-omega-puce.vercel.app/" />
-  <meta property="og:title" content="Jesús Canicio Ruiz | Full Stack Developer" />
-  <meta property="og:description" content="Portafolio profesional de Jesús Canicio Ruiz. Desarrollador web en Ángulo Tres. React, Laravel, PHP, WordPress y automatización con n8n." />
-  <meta property="og:image" content="./images/logo.png" />
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary" />
+    <meta property="twitter:title" content="Jesús Canicio Ruiz | Full Stack Developer" />
+    <meta
+      property="twitter:description"
+      content="Desarrollo web full stack, aplicaciones SaaS, automatización de procesos y despliegues en producción."
+    />
+    <meta property="twitter:image" content="https://porfolio-omega-puce.vercel.app/images/logo.png" />
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:title" content="Jesús Canicio Ruiz | Full Stack Developer" />
-  <meta property="twitter:description" content="Desarrollador Full Stack con experiencia en React, TypeScript, Laravel, Python ML y Java Spring Boot." />
-  <meta property="twitter:image" content="./images/logo.png" />
+    <title>Jesús Canicio Ruiz | Full Stack Developer</title>
+    <link rel="icon" type="image/png" href="./images/logo.png" />
 
-  <title>Jesús Canicio Ruiz | Full Stack Developer</title>
-  <link rel="icon" type="image/png" href="./images/logo.png" />
+    <link
+      rel="preload"
+      href="/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="canonical" href="https://porfolio-omega-puce.vercel.app/" />
+    <script>
+      let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) dark = theme === 'dark';
+      } catch {}
+      document.documentElement.classList.toggle('dark', dark);
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jesús Canicio Ruiz",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://porfolio-omega-puce.vercel.app/",
+        "email": "jesuscanicio33@gmail.com",
+        "telephone": "+34684410041",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pinoso",
+          "addressRegion": "Alicante",
+          "addressCountry": "ES"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/jesús-canicio-ruiz-184374262",
+          "https://github.com/JesusCaRu"
+        ],
+        "knowsAbout": [
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Laravel",
+          "PHP",
+          "Python",
+          "Machine Learning",
+          "WordPress",
+          "Bricks",
+          "Stripe",
+          "n8n",
+          "FastAPI",
+          "Node.js",
+          "NestJS",
+          "Odoo",
+          "WooCommerce",
+          "Linux",
+          "Playwright",
+          "Model Context Protocol",
+          "DevOps",
+          "Java 21",
+          "Spring Boot",
+          "MySQL",
+          "PostgreSQL",
+          "Docker",
+          "Git",
+          "Web Development"
+        ]
+      }
+    </script>
+  </head>
 
-  <!-- Preconnect and Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Jesús Canicio Ruiz",
-      "jobTitle": "Full Stack Developer",
-      "url": "https://github.com/JesusCaRu",
-      "email": "jesuscanicio33@gmail.com",
-      "telephone": "+34684410041",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Pinoso",
-        "addressRegion": "Alicante",
-        "addressCountry": "ES"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/jesús-canicio-ruiz-184374262",
-        "https://github.com/JesusCaRu"
-      ],
-      "knowsAbout": [
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Laravel",
-        "PHP",
-        "Python",
-        "Machine Learning",
-        "Java 21",
-        "Spring Boot",
-        "MySQL",
-        "PostgreSQL",
-        "Docker",
-        "Git",
-        "Web Development"
-      ]
-    }
-  </script>
-</head>
-
-<body class="bg-slate-50 text-slate-900 dark:bg-[#08090E] dark:text-slate-100 transition-colors duration-300 overflow-x-hidden antialiased selection:bg-cyan-500 selection:text-white">
-  <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
-
+  <body
+    class="bg-white text-slate-900 dark:bg-[#08090E] dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-cyan-500 selection:text-white"
+  >
+    <div id="root"></div>
+    <noscript>
+      <main class="wrap py-12">
+        <h1>Jesús Canicio Ruiz</h1>
+        <p>Desarrollador web full stack en Pinoso, Alicante. Trabajo con React, Laravel, PHP y Python.</p>
+        <p>
+          <a href="/Jesus_Canicio_Ruiz_CV.pdf">Descargar CV</a> ·
+          <a href="https://github.com/JesusCaRu">Proyectos en GitHub</a> ·
+          <a href="mailto:jesuscanicio33@gmail.com">Contactar</a>
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

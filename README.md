@@ -1,85 +1,36 @@
-# 🚀 Portfolio Full Stack — Jesús Canicio Ruiz
+# Porfolio de Jesús Canicio Ruiz
 
-[![React](https://img.shields.io/badge/React_19-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://gsap.com/)
+[Web publicada](https://porfolio-omega-puce.vercel.app/) · [Perfil de GitHub](https://github.com/JesusCaRu)
 
-Un portafolio profesional moderno, interactivo y de alto rendimiento diseñado para mostrar mis habilidades como Desarrollador Full Stack. El proyecto combina una estética premium con una arquitectura sólida y animaciones fluidas.
+Porfolio bilingüe en React, TypeScript y Tailwind CSS. La portada incluye Pinoso Run, un minijuego de pixel art dibujado en Canvas. Toca la pantalla o pulsa espacio con el juego enfocado para saltar. La partida se pausa al salir de la vista y el récord se guarda en el navegador.
 
----
+## Desarrollo
 
-## ✨ Características Principales
+El proyecto usa Node.js y pnpm. La versión de desarrollo se abre en [127.0.0.1:3000](http://127.0.0.1:3000).
 
-- **🎨 Diseño Premium & Responsive**: Interfaz moderna optimizada para todos los dispositivos y con soporte completo para modo oscuro/claro.
-- **⚡ Rendimiento Extremo**: Construido con **React 19** y **Vite** para tiempos de carga instantáneos.
-- **🎭 Animaciones de Vanguardia**: Integración de **GSAP** y **Motion** para una experiencia de usuario dinámica y fluida.
-- **🌍 Multi-lenguaje (i18n)**: Soporte completo para Español e Inglés mediante Context API.
-- **📊 Analíticas**: Integración con Vercel Analytics para seguimiento de métricas.
-
-## 🛠️ Stack Tecnológico
-
-| Área | Tecnologías |
-| :--- | :--- |
-| **Frontend** | React 19, TypeScript, Tailwind CSS 4 |
-| **Backend** | PHP (Laravel), Python, Java |
-| **Animaciones** | GSAP, Motion (Framer Motion) |
-| **Bases de Datos** | SQL, MongoDB |
-| **Herramientas** | Vite, Lucide React, Vercel Analytics |
-
-## 📂 Estructura del Proyecto
-
-```text
-src/
-├── components/   # Componentes de UI (Hero, Navbar, Projects, etc.)
-├── context/      # Gestión de estado global (Lenguaje, Temas)
-├── constants.tsx # Datos estáticos y configuración de contenidos
-├── types.ts      # Definiciones de tipos TypeScript
-└── App.tsx       # Componente raíz y orquestador de la aplicación
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## 🚀 Proyectos Destacados
+## Verificación
 
-### 📦 **StockFlow — Gestión Robótica**
-Sistema integral para la optimización de inventarios en entornos de robótica.
-- **Tech Stack**: React, Laravel, MySQL, Tailwind CSS.
-- **Características**: Control de stock en tiempo real, gestión de recursos y API REST robusta.
-- [Ver Código en GitHub](https://github.com/JesusCaRu/ProyectoFinal)
+```sh
+pnpm typecheck
+pnpm build
+pnpm preview --host 127.0.0.1
+```
 
-## 🛠️ Instalación y Uso
+La compilación comprueba los tipos y genera los archivos estáticos en `dist`. Vite muestra la URL de la vista previa en la terminal.
 
-Asegúrate de tener [Node.js](https://nodejs.org/) instalado.
+Antes de publicar, revisa el menú móvil, ambos idiomas y temas, los filtros, el certificado y la descarga del CV. La paleta de comandos se abre con Ctrl + K o ⌘ + K. Se puede recorrer con las flechas y cerrar con Escape.
 
-1.  **Clonar el repositorio**:
-    ```bash
-    git clone https://github.com/JesusCaRu/Porfolio.git
-    cd Porfolio
-    ```
+## Contenido
 
-2.  **Instalar dependencias**:
-    ```bash
-    npm install
-    # o si prefieres pnpm
-    pnpm install
-    ```
+- `constants.tsx` contiene la información de contacto, la experiencia, los estudios y los textos en español e inglés.
+- `projects.ts` define los proyectos, las tecnologías, los detalles técnicos y los enlaces a sus repositorios.
+- `skills.ts` agrupa competencias y ejemplos en los dos idiomas. La propiedad `featured` selecciona las que se muestran al entrar.
+- `public/` contiene el CV en español, las imágenes y el certificado.
+- `styles.css` define los temas, la tipografía local y las adaptaciones para pantallas pequeñas y movimiento reducido.
 
-3.  **Ejecutar en modo desarrollo**:
-    ```bash
-    npm run dev
-    ```
-
-4.  **Construir para producción**:
-    ```bash
-    npm run build
-    ```
-
----
-
-## 👨‍💻 Sobre mí
-
-Jesús Canicio Ruiz — Desarrollador Full Stack con enfoque en la escalabilidad y la arquitectura limpia.  
-📧 [jesuscanicio33@gmail.com](mailto:jesuscanicio33@gmail.com)
-
----
-*Hecho con ❤️ por Jesús Canicio*
+El formulario envía los datos a FormSubmit. Para probarlo sin enviar correo, intercepta la petición POST y simula respuestas con `success` a `true` y `false`. Vercel Analytics se activa en producción fuera de localhost y 127.0.0.1.
