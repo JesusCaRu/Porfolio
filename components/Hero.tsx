@@ -1,4 +1,4 @@
-import PinosoRun from './PinosoRun';
+import Arcade from './sierra/Arcade';
 import { ArrowDown, Download, Mail, MapPin } from 'lucide-react';
 import { Github, Linkedin } from './SocialIcons';
 import { useLanguage } from '../context/LanguageContext';
@@ -72,7 +72,7 @@ export default function Hero() {
             </span>
           </div>
         </div>
-        <PinosoRun />
+        <Arcade />
       </div>
     </section>
   );

@@ -2,7 +2,13 @@
 
 [Web publicada](https://porfolio-omega-puce.vercel.app/) · [Perfil de GitHub](https://github.com/JesusCaRu)
 
-Porfolio bilingüe en React, TypeScript y Tailwind CSS. La portada incluye Pinoso Run, un minijuego de pixel art dibujado en Canvas. Toca la pantalla o pulsa espacio con el juego enfocado para saltar. La partida se pausa al salir de la vista y el récord se guarda en el navegador.
+Porfolio bilingüe en React, TypeScript y Tailwind CSS. La portada incluye Sierra Shift, un juego de carreras con cinco circuitos. La consola muestra una imagen WebP estática. Al pulsar «Jugar» se descarga el juego y «Despegar» inicia la animación. Perder el foco pausa la partida. Cerrar el diálogo detiene el juego y libera el audio.
+
+## Sierra Shift
+
+Usa las flechas laterales o A y D para cambiar de carril, espacio para saltar y P para pausar. En móvil puedes deslizar el dedo o usar los botones. El sonido es opcional. Cada cinco cristales se carga un escudo que absorbe un golpe.
+
+Cada circuito concede una estrella al llegar, otra por alcanzar el objetivo de cristales y otra por terminar con las tres vidas. El navegador guarda la mejor puntuación de cada circuito en `sierra-shift-v1`. Los recorridos y las reglas están en `components/sierra/race.ts`. Con Node.js 24 puedes ejecutar las pruebas con `pnpm test`.
 
 ## Desarrollo
 
